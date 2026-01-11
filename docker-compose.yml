@@ -1,8 +1,15 @@
 services:
   scholar-flow:
     build: .
+    # This tells Docker to inject your .env keys into the container
+    env_file:
+      - .env
     volumes:
-      - ./.env:/app/.env
       - ./data:/app/data
-    stdin_open: true # Required for the "Human-in-the-loop" input
-    tty: true        # Required for the "Human-in-the-loop" input
+    # This solves the "ModuleNotFoundError" automatically
+    environment:
+      - PYTHONPATH=/app
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    # These two lines are CRITICAL for the "Human-in-the-loop" input to work
+    stdin_open: true
+    tty: true

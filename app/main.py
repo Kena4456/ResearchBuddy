@@ -1,6 +1,7 @@
 import os
 import uuid
 from dotenv import load_dotenv
+load_dotenv()
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.memory import InMemorySaver
 # The Command object is the 2026 standard for resuming graphs

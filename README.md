@@ -1,19 +1,24 @@
-# Scholar-Flow: Agentic RAG Research Assistant
 
-Scholar-Flow is an autonomous multi-agent system designed to bridge the gap between "hallucinating chatbots" and academic rigor. It automates the process of searching, reading, and synthesizing research papers from arXiv.
+# ResearchBuddy
 
-## The 2026 Edge
-- **Agentic Workflow:** Built with **LangGraph**, it uses a state-machine architecture to coordinate specialized agents (Searcher, Analyst, Synthesizer).
-- **True RAG:** Implements **ChromaDB** for semantic chunking and retrieval, reducing token costs and improving factual accuracy.
-- **Human-in-the-Loop:** Features a strategic breakpoint for user approval, ensuring research quality and budget control.
+**ResearchBuddy** is an autonomous multi-agent RAG system designed to streamline academic research. It automates the process of searching arXiv, analyzing dense PDFs, and generating structured synthesis reports.
 
-## Architecture
-1. **Searcher:** Queries arXiv API and filters for relevance.
-2. **Analyst:** Downloads PDFs, indexes content into a Vector DB, and performs semantic retrieval.
-3. **Synthesizer:** Generates a structured Markdown report with citations.
+## 🚀 Features
+* **Multi-Agent Orchestration**: Built with LangGraph to coordinate specialized Searcher, Analyst, and Writer agents.
+* **Human-in-the-Loop**: Interactive workflow allows users to curate search results before proceeding to deep analysis.
+* **Local RAG Indexing**: Automatically chunks and indexes PDFs into a local ChromaDB vector store.
+* **Dockerized Environment**: Fully containerized for one-click setup and reproducible research.
 
-## 🛠️ Setup
-1. Add your `OPENAI_API_KEY` to the `.env` file.
-2. Run with Docker:
+## 🛠️ Tech Stack
+* **Framework**: LangGraph / LangChain
+* **LLM/Embeddings**: OpenAI (GPT-4o / text-embedding-3-small)
+* **Vector DB**: ChromaDB
+* **Infrastructure**: Docker & Docker Compose
+* **Parsing**: PyMuPDF
+
+## 📦 Getting Started
+1. Clone the repo: `git clone https://github.com/Kena4456/ResearchBuddy`
+2. Add your `OPENAI_API_KEY` to the `.env` file.
+3. Run with Docker:
    ```bash
-   docker-compose up --build
+   docker compose run scholar-flow
