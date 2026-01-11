@@ -1,0 +1,8 @@
+services:
+  scholar-flow:
+    build: .
+    volumes:
+      - ./.env:/app/.env
+      - ./data:/app/data
+    stdin_open: true # Required for the "Human-in-the-loop" input
+    tty: true        # Required for the "Human-in-the-loop" input
